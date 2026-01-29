@@ -1,0 +1,126 @@
+{% extends 'bdm/base.html' %}
+{% block title %}Verify Documents | EduPro{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 bg-primary text-white h-100">
+                <div class="card-body d-flex align-items-center justify-content-between">
+                    <div>
+                        <h6 class="text-uppercase mb-1 small opacity-75">Total Students</h6>
+                        <h2 class="mb-0 fw-bold">{{ total_students }}</h2>
+                    </div>
+                    <i class="fas fa-users fa-2x opacity-50"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 bg-success text-white h-100">
+                <div class="card-body d-flex align-items-center justify-content-between">
+                    <div>
+                        <h6 class="text-uppercase mb-1 small opacity-75">Verification Complete</h6>
+                        <h2 class="mb-0 fw-bold">{{ verified_count }}</h2>
+                    </div>
+                    <i class="fas fa-check-circle fa-2x opacity-50"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 bg-warning text-dark h-100">
+                <div class="card-body d-flex align-items-center justify-content-between">
+                    <div>
+                        <h6 class="text-uppercase mb-1 small opacity-75">Pending / Incomplete</h6>
+                        <h2 class="mb-0 fw-bold">{{ pending_count }}</h2>
+                    </div>
+                    <i class="fas fa-clock fa-2x opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold text-gray-800">Document List</h5>
+    </div>
+
+    <div class="card shadow border-0 rounded-4">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light text-secondary">
+                        <tr>
+                            <th class="ps-4 py-3">Student Name</th>
+                            <th>Document Type</th>
+                            <th>Uploaded On</th>
+                            <th>View File</th>
+                            <th>Status</th>
+                            <th class="text-end pe-4">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for doc in documents %}
+                        <tr>
+                            <td class="ps-4 fw-bold">
+                                {{ doc.student.user.first_name }} {{ doc.student.user.last_name }}
+                                <div class="small text-muted">{{ doc.student.student_id }}</div>
+                            </td>
+                            <td><span class="badge bg-light text-dark border">{{ doc.get_doc_type_display }}</span></td>
+                            <td class="text-muted small">{{ doc.uploaded_at|date:"d M, Y" }}</td>
+                            
+                            <td>
+                                <a href="{{ doc.file.url }}" target="_blank" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                                    <i class="fas fa-eye me-1"></i> Preview
+                                </a>
+                            </td>
+
+                            <td>
+                                {% if doc.verification_status == 'Verified' %}
+                                    <span class="badge bg-success bg-opacity-10 text-success rounded-pill">Verified</span>
+                                {% elif doc.verification_status == 'Rejected' %}
+                                    <span class="badge bg-danger bg-opacity-10 text-danger rounded-pill">Rejected</span>
+                                {% else %}
+                                    <span class="badge bg-warning bg-opacity-10 text-warning-emphasis rounded-pill">Pending</span>
+                                {% endif %}
+                            </td>
+
+                            <td class="text-end pe-4">
+                                {% if doc.verification_status == 'Pending' %}
+                                <div class="btn-group" role="group">
+                                    <form method="POST" class="d-inline">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="doc_id" value="{{ doc.id }}">
+                                        <input type="hidden" name="action" value="verify">
+                                        <button type="submit" class="btn btn-success btn-sm rounded-start" title="Approve">
+                                            <i class="fas fa-check"></i>
+                                        </button>
+                                    </form>
+
+                                    <form method="POST" class="d-inline">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="doc_id" value="{{ doc.id }}">
+                                        <input type="hidden" name="action" value="reject">
+                                        <button type="submit" class="btn btn-danger btn-sm rounded-end" title="Reject">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                                {% else %}
+                                    <span class="text-muted small"><i class="fas fa-lock me-1"></i>Locked</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" class="text-center py-5 text-muted">No documents uploaded yet.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
