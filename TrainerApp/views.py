@@ -1,7 +1,6 @@
 from django.shortcuts import render, redirect,get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
-from django.urls import reverse
 from StudentApp.models import Attendance, Batch, BatchProgress,  Course,  LeaveApplication, Syllabus, Trainer, Student, ExamResult, ConductedExam
 from .models import TrainerLeave
 from .forms import ExamResultEditForm, TrainerLeaveForm, ExamResultForm, ConductExamForm

@@ -1,22 +1,16 @@
-from django.shortcuts import get_object_or_404, render, redirect
+from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
-from django.contrib.admin.views.decorators import staff_member_required
-from django.contrib.auth.models import User
 from django.contrib import messages
 from django.utils import timezone
-import string
 import uuid
-import random
 from decimal import Decimal
 from django.db.models import Q, Sum
 
 from BdmApp.models import FeeInstallment
-from django.utils.timezone import localdate
 from .models import (
-    BatchProgress, BookIssue, ClassSchedule,  LeaveApplication, PendingAdmission, PlacementDrive, Student, Attendance, 
-    Course, FeePayment, Document, StudentFeedback, ExamResult, StudyMaterial, Syllabus, 
-    Trainer, Batch, ConductedExam
+    BatchProgress, BookIssue, ClassSchedule,  LeaveApplication, PlacementDrive, Student, Attendance, 
+    Course, FeePayment, Document, StudentFeedback, ExamResult, StudyMaterial, Syllabus, ConductedExam
 )
 from .forms import LeaveForm
 

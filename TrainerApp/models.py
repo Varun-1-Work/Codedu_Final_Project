@@ -1,7 +1,5 @@
 from django.db import models
-from StudentApp.models import Batch, Course, Trainer  # Import Trainer from StudentApp
-from django.utils import timezone
-
+from StudentApp.models import Trainer  # Import Trainer from StudentApp
 
 
 class TrainerLeave(models.Model):

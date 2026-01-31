@@ -10,8 +10,6 @@ urlpatterns = [
     path('leads/<int:lead_id>/', views.lead_detail, name='lead_detail'),
     path('leads/add/', views.add_lead, name='add_lead'),
     
-    # --- DELETE OR COMMENT OUT THIS LINE (The duplicate) ---
-    # path('leads/<int:lead_id>/convert/', views.convert_lead, name='convert_lead'), 
 
     # Operations
     path('admissions/', views.admission_list, name='admission_list'),
