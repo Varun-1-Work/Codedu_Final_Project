@@ -5,17 +5,17 @@ __pycache__/
 *.pyd
 
 # Django
-*.log
 db.sqlite3
+*.log
 media/
-staticfiles/
 
-# Environment
-.env
-venv/
+# Virtual Environment
 env/
+venv/
 
-# IDE
+# VS Code
 .vscode/
-.idea/
+
+# OS files
+.DS_Store
 
